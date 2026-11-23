@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://co8awin4xi5fj"]
+
+[ext_resource type="PackedScene" uid="uid://byvu4bqiqhgfj" path="res://assests/printer/mfp_office_printer.glb" id="1_pogy6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h5swy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h5swy"]
+size = Vector3(117.90105, 128.51563, 67.23157)
+
+[node name="Sketchfab_Scene" unique_id=1172948341 instance=ExtResource("1_pogy6")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/Collada visual scene group" parent_id_path=PackedInt32Array(1896284474) index="13" unique_id=888324609]
+physics_material_override = SubResource("PhysicsMaterial_h5swy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/Collada visual scene group/StaticBody3D" index="0" unique_id=1803587092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7532425, 37.38086, 7.8348947)
+shape = SubResource("BoxShape3D_h5swy")

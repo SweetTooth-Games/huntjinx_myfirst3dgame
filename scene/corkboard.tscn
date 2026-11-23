@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d3y48gkpskf7k"]
+
+[ext_resource type="PackedScene" uid="uid://chyjmrsbbmhys" path="res://assests/corkboard/psx-style_cork_board_notes_polaroids__pins.glb" id="1_qxhen"]
+
+[node name="corkboard" unique_id=1768647285 instance=ExtResource("1_qxhen")]
+
+[node name="Wall_002" parent="Sketchfab_model/9ec5a4447e834203bd8bdac8619b8b92_fbx/RootNode" parent_id_path=PackedInt32Array(36035646) index="30" unique_id=1941071755]
+visible = false

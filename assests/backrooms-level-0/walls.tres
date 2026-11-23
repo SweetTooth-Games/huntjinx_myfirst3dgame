@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://okyyofqen7ph"]
+
+[ext_resource type="Texture2D" uid="uid://corlyuogcfi5s" path="res://assests/backrooms-level-0/textures/bwa_7.jpeg" id="1_gyc0o"]
+[ext_resource type="Texture2D" uid="uid://doehtajfggi6t" path="res://assests/backrooms-level-0/textures/NormalMap (20)_6.png" id="2_8gvc8"]
+
+[resource]
+albedo_texture = ExtResource("1_gyc0o")
+normal_enabled = true
+normal_texture = ExtResource("2_8gvc8")

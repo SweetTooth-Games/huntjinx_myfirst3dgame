@@ -1,0 +1,1134 @@
+[gd_scene format=3 uid="uid://bs00lx8ohlqif"]
+
+[ext_resource type="Script" uid="uid://ddqb4eoy3huc2" path="res://scripts/main_menu.gd" id="1_jc45y"]
+[ext_resource type="PackedScene" uid="uid://dqqrtf61euy1a" path="res://scene/elevator.tscn" id="2_s8mfa"]
+[ext_resource type="Texture2D" uid="uid://crptybk8qb4uy" path="res://assests/Metal055C_1K-JPG/Metal055C_1K-JPG_Color.jpg" id="3_0tw43"]
+[ext_resource type="Material" path="res://assests/Metal055C_1K-JPG/Metal055C_1K-JPG.tres" id="4_youj7"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://scene/proto_controller.tscn" id="5_l5uyn"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_h5swy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvt6b"]
+albedo_color = Color(1, 1, 0.02745098, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3u6km"]
+albedo_color = Color(1, 1, 0.08627451, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6tl5b"]
+albedo_color = Color(1, 1, 0.16862746, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h5swy"]
+albedo_color = Color(1, 1, 0.18039216, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ph2vx"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nw5el"]
+albedo_color = Color(1, 0.09411765, 0.15686275, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wwlgw"]
+albedo_color = Color(1, 0.09411765, 0.15686275, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emw7q"]
+albedo_color = Color(1, 0.09411765, 0.15686275, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6nane"]
+albedo_color = Color(1, 0.09411765, 0.15686275, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_baox0"]
+albedo_color = Color(1, 0.09411765, 0.15686275, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ttyrp"]
+albedo_color = Color(1, 0.09411765, 0.15686275, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dbls1"]
+albedo_texture = ExtResource("3_0tw43")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tryd5"]
+albedo_color = Color(0.54509807, 0.35686275, 0.2, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5kiuu"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_dbls1"]
+sky_material = SubResource("ProceduralSkyMaterial_5kiuu")
+
+[sub_resource type="Environment" id="Environment_33cqm"]
+background_mode = 2
+sky = SubResource("Sky_dbls1")
+glow_enabled = true
+
+[node name="game" type="Node3D" unique_id=1960459299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083981276, 0)
+script = ExtResource("1_jc45y")
+
+[node name="Node" type="Node3D" parent="." unique_id=1203987426]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Node" unique_id=1979065622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083981276, 0)
+navigation_mesh = SubResource("NavigationMesh_h5swy")
+
+[node name="housing" type="CSGCombiner3D" parent="Node/NavigationRegion3D" unique_id=2137234157]
+use_collision = true
+
+[node name="player start" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1375631404]
+transform = Transform3D(-0.7506024, 0, 0.66075414, 0, 1, 0, -0.66075414, 0, -0.7506024, 217.21812, 5.393099, -258.44156)
+size = Vector3(43.68094, 10.731049, 0.5669063)
+material = SubResource("StandardMaterial3D_tvt6b")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/player start" unique_id=2009572886]
+transform = Transform3D(0.09522753, -0.0061035007, 0.99543685, 0.003215855, 0.9999778, 0.0058236867, -0.9954503, 0.002646604, 0.09524506, -23.443268, -0.1634674, 20.517797)
+size = Vector3(41.796608, 10.840454, 0.9135742)
+material = SubResource("StandardMaterial3D_3u6km")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/player start" unique_id=228743652]
+transform = Transform3D(0.9995204, 0, 0.030965857, 0, 1, 0, -0.030965857, 0, 0.9995204, -3.8582153, -0.58104897, 40.637352)
+size = Vector3(44.07474, 11.494431, 0.4754697)
+material = SubResource("StandardMaterial3D_6tl5b")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/player start" unique_id=692127151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.802185, 5.4029045, 16.78516)
+size = Vector3(57.698364, 0.71624756, 49.791443)
+material = SubResource("StandardMaterial3D_h5swy")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/player start" unique_id=1886384350]
+transform = Transform3D(0.09522753, -0.0061035007, 0.99543685, 0.003215855, 0.9999778, 0.0058236867, -0.9954503, 0.002646604, 0.09524506, 19.75354, -0.16116238, 19.804329)
+size = Vector3(40.363148, 10.840454, 0.9135742)
+material = SubResource("StandardMaterial3D_ph2vx")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/player start" unique_id=2066358438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1602783, -2.0471191, 1.9286499)
+operation = 2
+size = Vector3(5.3205566, 6.7856445, 4.8573)
+
+[node name="important" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=328710606]
+transform = Transform3D(0.055599175, 0, -0.9984532, 0, 1, 0, 0.9984532, 0, 0.055599175, -136.17389, 5.393099, 73.88559)
+size = Vector3(43.68094, 10.731049, 0.5669063)
+material = SubResource("StandardMaterial3D_tvt6b")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/important" unique_id=557911857]
+transform = Transform3D(0.09522753, -0.0061035007, 0.99543685, 0.003215855, 0.9999778, 0.0058236867, -0.9954503, 0.002646604, 0.09524506, -23.443268, -0.1634674, 20.517797)
+size = Vector3(41.796608, 10.840454, 0.9135742)
+material = SubResource("StandardMaterial3D_3u6km")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/important" unique_id=1560393224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.802185, 5.4029045, 16.78516)
+size = Vector3(57.698364, 0.71624756, 49.791443)
+material = SubResource("StandardMaterial3D_h5swy")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/important" unique_id=86255804]
+transform = Transform3D(0.09522753, -0.0061035007, 0.99543685, 0.003215855, 0.9999778, 0.0058236867, -0.9954503, 0.002646604, 0.09524506, 19.75354, -0.16116238, 19.804329)
+size = Vector3(40.363148, 10.840454, 0.9135742)
+material = SubResource("StandardMaterial3D_ph2vx")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/important" unique_id=1461574625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1602783, -2.0471191, 1.9286499)
+operation = 2
+size = Vector3(5.3205566, 6.7856445, 4.8573)
+
+[node name="enemy house" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1011794946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.104004, 10.782959)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house" unique_id=436811886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house" unique_id=639268612]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house" unique_id=810357973]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house" unique_id=1475591252]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house" unique_id=937505331]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house/CSGBox3D4" unique_id=2100882753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house23" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1930929665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.03592, 5.104004, -25.478836)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house23" unique_id=827303004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house23" unique_id=203915083]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house23" unique_id=823508780]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house23" unique_id=1326713533]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house23" unique_id=1515545259]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house23/CSGBox3D4" unique_id=1091104656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house24" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=21625877]
+transform = Transform3D(-0.018906107, 0, -0.99982125, 0, 1, 0, 0.99982125, 0, -0.018906107, -146.37679, 5.104004, -63.649395)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house24" unique_id=1038513412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house24" unique_id=153640026]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house24" unique_id=388296483]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house24" unique_id=615447692]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house24" unique_id=1798809124]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house24/CSGBox3D4" unique_id=1386634282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house20" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1744048411]
+transform = Transform3D(0.19483793, 0, 0.98083544, 0, 1, 0, -0.98083544, 0, 0.19483793, 19.700386, 5.104004, 87.12429)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house20" unique_id=329839173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house20" unique_id=1521887534]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house20" unique_id=631380541]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house20" unique_id=820225406]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house20" unique_id=2134556195]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house20/CSGBox3D4" unique_id=643176615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house13" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=2080478616]
+transform = Transform3D(0.39233872, 0, -0.9198208, 0, 1, 0, 0.9198208, 0, 0.39233872, -85.23745, 5.104004, -78.267654)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house13" unique_id=287184432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house13" unique_id=338852876]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house13" unique_id=188398854]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house13" unique_id=279962440]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house13" unique_id=14023961]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house13/CSGBox3D4" unique_id=763833451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house11" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=626607866]
+transform = Transform3D(0.85231036, 0, 0.52303636, 0, 1, 0, -0.52303636, 0, 0.85231036, 85.00778, 5.104004, 77.146904)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house11" unique_id=1974418400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house11" unique_id=1788592396]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house11" unique_id=1589206582]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house11" unique_id=72295279]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house11" unique_id=288929286]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house11/CSGBox3D4" unique_id=280068768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=785738479]
+transform = Transform3D(0.77037686, 0, 0.6375888, 0, 1, 0, -0.6375888, 0, 0.77037686, 134.56773, 5.104004, 10.782959)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house2" unique_id=1159401663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house2" unique_id=299431803]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house2" unique_id=2083537859]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house2" unique_id=917692492]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house2" unique_id=521156671]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house2/CSGBox3D4" unique_id=1178093694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=994974617]
+transform = Transform3D(0.5376654, 0, 0.84315825, 0, 1, 0, -0.84315825, 0, 0.5376654, 2.6493073, 5.104004, -47.233116)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house3" unique_id=2014272334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house3" unique_id=135731944]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house3" unique_id=332486829]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house3" unique_id=1256694852]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house3" unique_id=775356315]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house3/CSGBox3D4" unique_id=1930248799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house21" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=2021879504]
+transform = Transform3D(0.5376654, 0, 0.84315825, 0, 1, 0, -0.84315825, 0, 0.5376654, 32.080948, 5.104004, -117.94431)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house21" unique_id=25755603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house21" unique_id=1857127527]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house21" unique_id=1170001180]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house21" unique_id=1049726786]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house21" unique_id=1501872687]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house21/CSGBox3D4" unique_id=2053282867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house22" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1284316399]
+transform = Transform3D(0.01974389, 0, 0.999805, 0, 1, 0, -0.999805, 0, 0.01974389, 231.87062, 5.104004, -177.48595)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house22" unique_id=1645978612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house22" unique_id=1662677674]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house22" unique_id=570018275]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house22" unique_id=1291386531]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house22" unique_id=19745477]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house22/CSGBox3D4" unique_id=579791816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1769520028]
+transform = Transform3D(0.15470234, 0, 0.98796105, 0, 1, 0, -0.98796105, 0, 0.15470234, 186.97627, 5.104004, -123.32341)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house4" unique_id=1073582594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house4" unique_id=1379853667]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house4" unique_id=816578310]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house4" unique_id=1209524192]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house4" unique_id=969523474]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house4/CSGBox3D4" unique_id=1058137451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house15" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1678192229]
+transform = Transform3D(-0.72608715, 0, 0.68760264, 0, 1, 0, -0.68760264, 0, -0.72608715, 26.6288, 5.104004, -256.435)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house15" unique_id=1370359479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house15" unique_id=1684982608]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house15" unique_id=1511731239]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house15" unique_id=1217429860]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house15" unique_id=987625352]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house15/CSGBox3D4" unique_id=1874217404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=203124468]
+transform = Transform3D(0.15470234, 0, 0.98796105, 0, 1, 0, -0.98796105, 0, 0.15470234, -50.129562, 5.104004, -232.17819)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house5" unique_id=600899151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house5" unique_id=443486827]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house5" unique_id=9507430]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house5" unique_id=450343065]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house5" unique_id=354824290]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house5/CSGBox3D4" unique_id=1948898822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house14" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=792809338]
+transform = Transform3D(0.4539282, 0, 0.8910382, 0, 1, 0, -0.8910382, 0, 0.4539282, -34.030106, 5.104004, -148.88301)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house14" unique_id=1985912890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house14" unique_id=204905181]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house14" unique_id=172744696]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house14" unique_id=1458065439]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house14" unique_id=226907218]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house14/CSGBox3D4" unique_id=1219933219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1700704030]
+transform = Transform3D(0.15470234, 0, 0.98796105, 0, 1, 0, -0.98796105, 0, 0.15470234, 55.317474, 5.104004, -187.93459)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house6" unique_id=1129595986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house6" unique_id=2122160509]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house6" unique_id=590432989]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house6" unique_id=1221645548]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house6" unique_id=778565263]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house6/CSGBox3D4" unique_id=197098848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house12" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=688747117]
+transform = Transform3D(-0.57045805, 0, 0.8213267, 0, 1, 0, -0.8213267, 0, -0.57045805, 128.14333, 5.104004, -243.06158)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house12" unique_id=987846326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house12" unique_id=928434915]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house12" unique_id=1371771622]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house12" unique_id=2011971906]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house12" unique_id=1265228276]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house12/CSGBox3D4" unique_id=1757079922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house7" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1668953996]
+transform = Transform3D(0.98026395, 0, 0.19769256, 0, 1, 0, -0.19769256, 0, 0.98026395, -112.06447, 5.104004, 16.820045)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house7" unique_id=790967036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house7" unique_id=1417805820]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house7" unique_id=1656848257]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house7" unique_id=2044189248]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house7" unique_id=421739640]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house7/CSGBox3D4" unique_id=642689031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house8" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=341550071]
+transform = Transform3D(0.7768301, 0, -0.6297101, 0, 1, 0, 0.6297101, 0, 0.7768301, -123.76354, 5.104004, -171.69621)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house8" unique_id=60639901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house8" unique_id=1319931875]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house8" unique_id=1751217885]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house8" unique_id=822661249]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house8" unique_id=563861862]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house8/CSGBox3D4" unique_id=1581653471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house16" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1163359208]
+transform = Transform3D(-0.6052438, 0, -0.79604, 0, 1, 0, 0.79604, 0, -0.6052438, -123.76354, 5.104004, -278.533)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house16" unique_id=828285630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house16" unique_id=831403027]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house16" unique_id=896474917]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house16" unique_id=529020903]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house16" unique_id=122784370]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house16/CSGBox3D4" unique_id=1235440927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house17" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=227990361]
+transform = Transform3D(-0.99230796, 0, -0.12379223, 0, 1, 0, 0.12379223, 0, -0.99230796, 130.17303, 2.7901766, -166.61484)
+size = Vector3(1, 11.208008, 39.98175)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house17" unique_id=1984696513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house17" unique_id=412853019]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house17" unique_id=41490997]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house17" unique_id=1768335136]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house17" unique_id=1854129091]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house17/CSGBox3D4" unique_id=1495192891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house9" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=483517494]
+transform = Transform3D(0.3520481, 0, 0.9359818, 0, 1, 0, -0.9359818, 0, 0.3520481, 110.146706, 5.104004, -75.770355)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house9" unique_id=1248375295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house9" unique_id=836085473]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house9" unique_id=590694140]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house9" unique_id=439913095]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house9" unique_id=1735590606]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house9/CSGBox3D4" unique_id=2003671253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house18" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1077839761]
+transform = Transform3D(0.3520481, 0, 0.9359818, 0, 1, 0, -0.9359818, 0, 0.3520481, 205.28488, 5.104004, 75.84146)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house18" unique_id=322779397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house18" unique_id=174386731]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house18" unique_id=557246237]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house18" unique_id=1658716300]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house18" unique_id=148128638]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house18/CSGBox3D4" unique_id=1522204360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house19" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=696047260]
+transform = Transform3D(0.9915019, 0, -0.13009155, 0, 1, 0, 0.13009155, 0, 0.9915019, -58.155006, 5.1040344, 54.058746)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house19" unique_id=2097740956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house19" unique_id=1026844417]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house19" unique_id=1060185259]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house19" unique_id=807394916]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house19" unique_id=1988038920]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house19/CSGBox3D4" unique_id=1665708755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="enemy house10" type="CSGBox3D" parent="Node/NavigationRegion3D/housing" unique_id=1284697421]
+transform = Transform3D(0.3520481, 0, 0.9359818, 0, 1, 0, -0.9359818, 0, 0.3520481, 207.27719, 5.104004, -39.889816)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house10" unique_id=1407906648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.81653, 0, 0)
+size = Vector3(1, 11.208008, 41.2583)
+material = SubResource("StandardMaterial3D_wwlgw")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house10" unique_id=1934363671]
+transform = Transform3D(0.004630994, -0.9999893, 0, 0.9999893, 0.004630994, 0, 0, 0, 1, 24.46093, 6.4063625, 0)
+size = Vector3(1, 36.31378, 41.2583)
+material = SubResource("StandardMaterial3D_emw7q")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house10" unique_id=936921927]
+transform = Transform3D(-0.321625, -0.9468671, 0, 0.9468671, -0.321625, 0, 0, 0, 1, 5.6117697, 7.341649, 0)
+size = Vector3(1, 34.232254, 41.2583)
+material = SubResource("StandardMaterial3D_6nane")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house10" unique_id=1946948296]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, 20.610003)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_baox0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house10" unique_id=1620267229]
+transform = Transform3D(-0.015344895, 0, 0.9998823, 0, 1, 0, -0.9998823, 0, -0.015344895, 16.356169, -0.8918724, -20.131243)
+size = Vector3(1, 12.965271, 33.72963)
+material = SubResource("StandardMaterial3D_ttyrp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/housing/enemy house10/CSGBox3D4" unique_id=731029435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4445801, 1.387146)
+operation = 2
+size = Vector3(1, 5.1030273, 3.774292)
+
+[node name="arena" type="CSGCombiner3D" parent="Node/NavigationRegion3D" unique_id=390827623]
+use_collision = true
+
+[node name="elevator" parent="Node/NavigationRegion3D/arena" unique_id=152089601 instance=ExtResource("2_s8mfa")]
+transform = Transform3D(0.060980856, 0, -0.9981389, 0, 1, 0, 0.9981389, 0, 0.060980856, -246.2238, 0.28983092, 78.63768)
+
+[node name="arena platform" type="CSGBox3D" parent="Node/NavigationRegion3D/arena" unique_id=1181162771]
+transform = Transform3D(0.37503663, 0, 0, 0, 0.34407938, 0, 0, 0, 0.289288, 45.82292, 0, -103.267334)
+use_collision = true
+size = Vector3(1201.9116, 1, 1433.8362)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/arena platform" unique_id=1235978130]
+transform = Transform3D(0.99989015, 0, -0.014823012, 0, 1, 0, 0.014823012, 0, 0.99989015, -2.2693863, 114.78192, 714.345)
+size = Vector3(1200.0676, 230.56386, 32.78711)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/arena platform" unique_id=978172892]
+transform = Transform3D(0.99989015, 0, -0.014823012, 0, 1, 0, 0.014823012, 0, 0.99989015, -2.2693863, 114.78192, -719.85986)
+size = Vector3(1200.0676, 230.56386, 32.78711)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/arena platform" unique_id=917346700]
+transform = Transform3D(0.012246497, 0, 0.999925, 0, 1, 0, -0.999925, 0, 0.012246497, -591.01746, 114.78192, 4.643036)
+size = Vector3(1434.6052, 230.56386, 32.78711)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/arena platform/CSGBox3D2" unique_id=145554738]
+transform = Transform3D(0.012246496, 0, -0.99992496, 0, 0.9999999, 0, 0.99992496, 0, 0.012246496, -644.1234, -110.02789, 4.222107)
+operation = 2
+size = Vector3(41.936714, 8.507935, 8.602966)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/arena platform" unique_id=1309911121]
+transform = Transform3D(0.012246497, 0, 0.999925, 0, 1, 0, -0.999925, 0, 0.012246497, 592.07526, 114.78192, 4.643036)
+size = Vector3(1434.6052, 230.56386, 32.78711)
+
+[node name="sceret tunnel" type="CSGBox3D" parent="Node/NavigationRegion3D/arena" unique_id=1095553106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198.42316, 1.6451191, 84.42151)
+size = Vector3(27.463715, 2.9092407, 2.4989014)
+
+[node name="serect room" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/sceret tunnel" unique_id=822717967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.143906, 3.1529703, -4.8853836)
+size = Vector3(35.304688, 10.459534, 35.750854)
+material = SubResource("StandardMaterial3D_dbls1")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/sceret tunnel/serect room" unique_id=1406814759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44265747, -0.07814026, -0.18719482)
+operation = 2
+size = Vector3(33.451393, 9.053009, 34.44448)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/sceret tunnel/serect room" unique_id=1698646766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.691406, -3.497048, -0.012252808)
+material_override = ExtResource("4_youj7")
+operation = 2
+size = Vector3(5.0021973, 2.677227, 3.4563065)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/sceret tunnel" unique_id=1596066451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06272888, -0.009590268, -0.002670288)
+operation = 2
+size = Vector3(27.865337, 2.7557526, 2.372284)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node/NavigationRegion3D/arena" unique_id=564975003]
+transform = Transform3D(0.97513175, 0, 0.22162591, 0, 1, 0, -0.22162591, 0, 0.97513175, 145.7174, 1.6671557, -167.70038)
+size = Vector3(3.0033875, 2.973877, 2.9605713)
+material = SubResource("StandardMaterial3D_tryd5")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/CSGBox3D" unique_id=64716162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65190125, 0, -2.8682556)
+size = Vector3(3.0033875, 2.973877, 2.9605713)
+material = SubResource("StandardMaterial3D_tryd5")
+
+[node name="boxes" type="CSGBox3D" parent="Node/NavigationRegion3D/arena" unique_id=2014736568]
+transform = Transform3D(0.97513175, 0, 0.22162591, 0, 1, 0, -0.22162591, 0, 0.97513175, 145.7174, 1.6671557, -167.70038)
+size = Vector3(3.0033875, 2.973877, 2.9605713)
+material = SubResource("StandardMaterial3D_tryd5")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/boxes" unique_id=1002283570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65190125, 0, -2.8682556)
+size = Vector3(3.0033875, 2.973877, 2.9605713)
+material = SubResource("StandardMaterial3D_tryd5")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Node/NavigationRegion3D/arena/boxes" unique_id=928516990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09020996, 2.8319538, -0.39683533)
+size = Vector3(3.0033875, 2.973877, 2.9605713)
+material = SubResource("StandardMaterial3D_tryd5")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Node" unique_id=1818611382]
+environment = SubResource("Environment_33cqm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node" unique_id=1601776079]
+transform = Transform3D(0.61916965, 0.73468095, -0.27725962, -0.28531247, 0.53942835, 0.7922209, 0.7315912, -0.41141352, 0.5436113, -48.03778, 7088.462, -2.7158165)
+shadow_enabled = true
+
+[node name="ProtoController" parent="Node" unique_id=300225794 instance=ExtResource("5_l5uyn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196.39435, 0.14746904, -260.13373)
+platform_on_leave = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=2146435204]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1215063811]
+handle_input_locally = false
+size = Vector2i(1157, 643)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=794752021]
+transform = Transform3D(-0.9555496, 0.0059066, -0.29477137, 0, 0.9997993, 0.020033883, 0.29483056, 0.019143367, -0.9553578, 195.4571, 1.3977247, -263.9915)
+current = true
+
+[node name="title" type="Label" parent="." unique_id=554503169]
+offset_left = 203.0
+offset_top = 61.0
+offset_right = 911.0
+offset_bottom = 152.0
+theme_override_font_sizes/font_size = 66
+text = "My First 3D Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="play" type="Button" parent="." unique_id=1204573409]
+offset_left = 16.0
+offset_top = 271.0
+offset_right = 214.0
+offset_bottom = 314.0
+scale = Vector2(1, 1.2400012)
+theme_override_font_sizes/font_size = 25
+text = "Play"
+metadata/_edit_use_anchors_ = true
+
+[node name="load game" type="Button" parent="." unique_id=1320977113]
+offset_left = 16.0
+offset_top = 336.0
+offset_right = 214.0
+offset_bottom = 379.0
+scale = Vector2(1, 1.2400012)
+theme_override_font_sizes/font_size = 25
+text = "Continue
+"
+
+[node name="settings" type="Button" parent="." unique_id=1763920979]
+offset_left = 16.0
+offset_top = 403.0
+offset_right = 214.0
+offset_bottom = 446.0
+scale = Vector2(1, 1.2400012)
+theme_override_font_sizes/font_size = 25
+text = "Settings
+
+"
+
+[node name="quit" type="Button" parent="." unique_id=1360546004]
+offset_left = 14.0
+offset_top = 469.0
+offset_right = 212.0
+offset_bottom = 512.0
+scale = Vector2(1, 1.2400012)
+theme_override_font_sizes/font_size = 25
+text = "Quit
+
+"
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="load game" to="." method="_on_load_game_pressed"]
+[connection signal="pressed" from="settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]

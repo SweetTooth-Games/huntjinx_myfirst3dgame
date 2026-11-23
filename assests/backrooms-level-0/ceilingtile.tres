@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c58ldyvl7j8lf"]
+
+[ext_resource type="Texture2D" uid="uid://r2gsc78d1mmg" path="res://assests/backrooms-level-0/textures/backrooms roof_4.png" id="1_1aqmc"]
+[ext_resource type="Texture2D" uid="uid://ces2hjtuxvxi8" path="res://assests/backrooms-level-0/textures/remis_2.png" id="1_xe0xu"]
+[ext_resource type="Texture2D" uid="uid://bjq66u7jv0c0c" path="res://assests/backrooms-level-0/textures/NormalMap (21)_3.png" id="2_1aqmc"]
+
+[resource]
+albedo_texture = ExtResource("1_1aqmc")
+emission_enabled = true
+emission_energy_multiplier = 2.39
+emission_texture = ExtResource("1_xe0xu")
+normal_texture = ExtResource("2_1aqmc")
+uv1_scale = Vector3(12, 30, 50)

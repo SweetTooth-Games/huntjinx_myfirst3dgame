@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://3xgurx2vb2of"]
+
+[ext_resource type="PackedScene" uid="uid://dbvbk6bw8wv4e" path="res://assests/office_chair.glb" id="1_ums8i"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h5swy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h5swy"]
+size = Vector3(0.74902344, 1.0418701, 1.1882324)
+
+[node name="Sketchfab_Scene" unique_id=1384110438 instance=ExtResource("1_ums8i")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/root/GLTF_SceneRootNode/Cube_004_2" parent_id_path=PackedInt32Array(311596734) index="0" unique_id=571864263]
+transform = Transform3D(1, 0, 0, 0, 2.220446e-16, 1, 0, -1, 2.220446e-16, 0, 0, 0)
+physics_material_override = SubResource("PhysicsMaterial_h5swy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/root/GLTF_SceneRootNode/Cube_004_2/StaticBody3D" index="0" unique_id=810767973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0011898875, -0.043151855, 0.5831299)
+shape = SubResource("BoxShape3D_h5swy")

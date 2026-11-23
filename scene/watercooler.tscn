@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ba57icfq7qy0p"]
+
+[ext_resource type="PackedScene" uid="uid://dxy58lirg8bfj" path="res://assests/watercooler/water_cooler.glb" id="1_x1w4l"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h5swy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h5swy"]
+size = Vector3(3.3125, 3.6004486, 14.892746)
+
+[node name="Sketchfab_Scene" unique_id=1882289767 instance=ExtResource("1_x1w4l")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/WaterCooler_obj_cleaner_materialmerger_gles" parent_id_path=PackedInt32Array(897732119) index="2" unique_id=395220855]
+physics_material_override = SubResource("PhysicsMaterial_h5swy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/WaterCooler_obj_cleaner_materialmerger_gles/StaticBody3D" index="0" unique_id=846974593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14319038, -0.1205101, 6.739771)
+shape = SubResource("BoxShape3D_h5swy")

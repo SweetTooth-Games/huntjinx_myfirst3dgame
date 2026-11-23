@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bvhtnr47kvkws"]
+
+[ext_resource type="PackedScene" uid="uid://f2ivolufufc7" path="res://assests/desk/fnaf_1_office_-_desk.glb" id="1_p4wh1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h5swy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h5swy"]
+size = Vector3(9.362976, 4.1693115, 3.409912)
+
+[node name="desk" unique_id=290353903 instance=ExtResource("1_p4wh1")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(35710789) index="4" unique_id=1437557399]
+physics_material_override = SubResource("PhysicsMaterial_h5swy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/root/GLTF_SceneRootNode/StaticBody3D" index="0" unique_id=2022486430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18151951, -1.8772368, -0.004495144)
+shape = SubResource("BoxShape3D_h5swy")
