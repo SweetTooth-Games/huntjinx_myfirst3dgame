@@ -1061,3 +1061,18 @@ material = SubResource("StandardMaterial3D_tryd5")
 
 [node name="Enemyspawner" parent="." unique_id=1674231746 instance=ExtResource("6_xlg7c")]
 transform = Transform3D(-0.8057005, 0, 0.5923232, 0, 1, 0, -0.5923232, 0, -0.8057005, 232.02675, 0.1720314, -195.48143)
+
+[node name="Enemyspawner2" parent="." unique_id=1705265953 instance=ExtResource("6_xlg7c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.322853, 0.17203128, -204.36853)
+
+[node name="Enemyspawner3" parent="." unique_id=928390077 instance=ExtResource("6_xlg7c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.975235, 0.17203116, -96.61586)
+
+[node name="Enemyspawner4" parent="." unique_id=1909005897 instance=ExtResource("6_xlg7c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.250149, 0.17203116, 8.143923)
+
+[node name="Enemyspawner5" parent="." unique_id=809944546 instance=ExtResource("6_xlg7c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.236626, 0.17203116, -61.926167)
+
+[node name="Enemyspawner6" parent="." unique_id=1862590471 instance=ExtResource("6_xlg7c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128.55771, 0.17203128, -261.3106)

@@ -6,6 +6,7 @@
 script = ExtResource("1_l2eq8")
 
 [node name="spawnertimer" type="Timer" parent="." unique_id=17252656]
+wait_time = 60.0
 autostart = true
 
 [connection signal="timeout" from="spawnertimer" to="." method="_on_spawnertimer_timeout"]

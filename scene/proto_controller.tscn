@@ -127,7 +127,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=656241920]
 
 [node name="swoard" parent="Head/Camera3D" unique_id=1608947111 instance=ExtResource("2_mikyi")]
-transform = Transform3D(0.9821904, -0.040115368, -0.18355484, 0.14292821, 0.79364717, 0.5913503, 0.12195559, -0.6070541, 0.7852462, -0.09414327, -2.8044114, 0.43738055)
+transform = Transform3D(0.9821903, -0.040115368, -0.18355484, 0.14292821, 0.79364717, 0.5913503, 0.12195558, -0.6070541, 0.7852462, -0.09414327, -2.8044114, 0.43738055)
 
 [node name="sworddamage" type="Area3D" parent="Head/Camera3D/swoard" unique_id=1913845191]
 unique_name_in_owner = true

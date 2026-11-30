@@ -55,10 +55,15 @@ var is_attacking: bool = false
 @onready var collider: CollisionShape3D = $Collider
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var sworddamage: Area3D = %sworddamage
-
-
+var is_hidden: bool = false
+var is_transitioning: bool = false
+var current_exit_point: Marker3D = null 
+@onready var collision: CollisionShape3D = $Collider
+var base_hide_yaw: float = 0.0
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
 	check_input_mappings()
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
@@ -205,3 +210,37 @@ func attack():
 		print(body.get_groups())
 		if body.is_in_group("enemies"):
 			body.queue_free()
+
+func enter_hiding(hide_point: Marker3D, exit_point: Marker3D):
+	if is_transitioning:
+		return
+	
+	is_transitioning = true
+	is_hidden = true
+	current_exit_point = exit_point
+	collision.disabled = true
+	
+	var tween := create_tween().set_parallel(true)
+	tween.tween_property(self, "global_position", hide_point.global_position,0.35)
+	tween.tween_property(self,"global_rotation:y", hide_point.global_rotation.y, 0.35)
+	tween.tween_property(Camera3D,"rotation.x", 0.0, 0.35)
+	
+	await tween.finished
+	base_hide_yaw = rotation.y
+	is_transitioning = false
+
+func exit_hiding():
+	if is_transitioning or not current_exit_point:
+		return
+	
+	is_transitioning = true
+	
+	var tween: = create_tween().set_parallel(true)
+	tween.tween_property(self,"global_position", current_exit_point.global_position, 0.35)
+	tween.tween_property(self, "global_rotation:y",current_exit_point.global_rotation.y, 0.35)
+	
+	await tween.finished
+	collision.disabled = false
+	is_hidden = false
+	current_exit_point = null
+	is_transitioning = false
