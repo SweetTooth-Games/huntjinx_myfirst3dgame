@@ -40,6 +40,8 @@ extends CharacterBody3D
 ## Name of Input Action to toggle freefly mode.
 @export var input_freefly : String = "freefly"
 
+
+
 var mouse_captured : bool = false
 var look_rotation : Vector2
 var move_speed : float = 0.0
@@ -47,12 +49,14 @@ var freeflying : bool = false
 @export var can_attack : bool = true
 var doublejump := false
 @onready var swoard: Area3D = $Head/Camera3D/swoard
-
+var is_attacking: bool = false
 ## IMPORTANT REFERENCES
 @onready var head: Node3D = $Head
 @onready var collider: CollisionShape3D = $Collider
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
-@onready var hitbox = $Head/Camera3D/swoard/hitbox
+@onready var sworddamage: Area3D = %sworddamage
+
+
 
 func _ready() -> void:
 	check_input_mappings()
@@ -97,7 +101,9 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("attack") and can_attack:
 		anim_player.play("attack")
-		hitbox.monitoring = true 
+		attack()
+		print("attacked")
+	
 	
 	# Apply jumping
 	if can_jump:
@@ -192,10 +198,10 @@ func check_input_mappings():
 
 func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
 	anim_player.play("idle")
-	hitbox.monitoring = false
-	
 
-
-func _on_hitbox_body_entered(body: Node3D) -> void:
-	if body.is_in_group("enemies"):
-		print("enemy hit")
+func attack():
+	var bodies = sworddamage.get_overlapping_bodies()
+	for body in bodies:
+		print(body.get_groups())
+		if body.is_in_group("enemies"):
+			body.queue_free()

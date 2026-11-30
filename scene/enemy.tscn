@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://3sfgdt02sugs"]
 
 [ext_resource type="Script" uid="uid://n51f7bohb1qb" path="res://scripts/enemy.gd" id="1_h08p8"]
-[ext_resource type="Script" uid="uid://df8tt6exgnci5" path="res://addons/health_hitbox_hurtbox/3d/hurt_box_3d/hurt_box_3d.gd" id="2_8u16h"]
-[ext_resource type="Script" uid="uid://dr8bvnfebp76" path="res://addons/health_hitbox_hurtbox/health/health.gd" id="3_b7koy"]
-[ext_resource type="Script" uid="uid://b2t4n1l4cd5nv" path="res://addons/health_hitbox_hurtbox/3d/hit_scan_3d/hit_scan_3d.gd" id="4_b7koy"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_h5swy"]
 
@@ -11,12 +8,10 @@
 albedo_color = Color(0.6715676, 0, 0.19122949, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h5swy"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tvt6b"]
 radius = 0.6
 height = 2.1
 
-[node name="enemy" type="CharacterBody3D" unique_id=896445897 node_paths=PackedStringArray("navigation_agent_3d")]
+[node name="enemy" type="CharacterBody3D" unique_id=896445897 node_paths=PackedStringArray("navigation_agent_3d") groups=["enemies"]]
 script = ExtResource("1_h08p8")
 navigation_agent_3d = NodePath("NavigationAgent3D")
 
@@ -24,32 +19,9 @@ navigation_agent_3d = NodePath("NavigationAgent3D")
 mesh = SubResource("CapsuleMesh_h5swy")
 surface_material_override/0 = SubResource("StandardMaterial3D_tvt6b")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=622028265 groups=["enemies"]]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=622028265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999952, 0)
 shape = SubResource("CapsuleShape3D_h5swy")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1332812468 groups=["enemies"]]
 debug_enabled = true
-
-[node name="HurtBox3D" type="Area3D" parent="." unique_id=1709255448 node_paths=PackedStringArray("health")]
-script = ExtResource("2_8u16h")
-health = NodePath("Health")
-metadata/_custom_type_script = "uid://df8tt6exgnci5"
-
-[node name="HitScan3D" type="RayCast3D" parent="HurtBox3D" unique_id=1516805665]
-collide_with_areas = true
-script = ExtResource("4_b7koy")
-metadata/_custom_type_script = "uid://b2t4n1l4cd5nv"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox3D" unique_id=1839825880]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999952, 0)
-shape = SubResource("CapsuleShape3D_tvt6b")
-debug_color = Color(0.1406954, 0.59885865, 0.6728638, 0.41960785)
-
-[node name="Health" type="Node" parent="HurtBox3D" unique_id=521181314 node_paths=PackedStringArray("entity")]
-script = ExtResource("3_b7koy")
-current = 20
-max = 20
-healable = false
-revivable = false
-entity = NodePath("../..")
-metadata/_custom_type_script = "uid://dr8bvnfebp76"

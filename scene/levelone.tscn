@@ -138,9 +138,9 @@ size = Vector3(1.446789, 115.2637, 9.324547)
 material = ExtResource("3_0pdfi")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="first floor/roomone/outerwall/wall1" unique_id=1241738789]
-transform = Transform3D(1.0000358, -1.9208528e-09, 0, -2.3166649e-08, 0.99999905, 3.3131073e-08, -4.5262277e-07, 3.4197e-08, 1.0000001, -2.758871, 3.134941, -2.197681)
+transform = Transform3D(1.0000358, -2.0954758e-09, 1.6763806e-08, -2.3166649e-08, 0.9999994, 3.4166078e-08, -4.5262277e-07, 3.455534e-08, 1.0000001, -2.7588692, 3.0808182, -2.1976824)
 operation = 2
-size = Vector3(7.2078857, 3.2825165, 2.7806702)
+size = Vector3(7.2078857, 3.39077, 2.7806702)
 
 [node name="outerwall2" type="CSGBox3D" parent="first floor/roomone/outerwall" unique_id=1321414472]
 transform = Transform3D(-0.009547399, 0, -0.99995893, 0, 1, 0, 0.99995893, 0, -0.009547399, -73.58644, 0, 51.799408)
@@ -639,3 +639,33 @@ use_collision = true
 [node name="2 floor" type="CSGBox3D" parent="second floor" unique_id=88757768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -423.47305, 11.3892975, -155.30688)
 size = Vector3(269.87952, 1, 222.59694)
+
+[node name="outerwall" type="CSGBox3D" parent="second floor" unique_id=772702711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -423.583, 24.829313, -44.433548)
+size = Vector3(269.01596, 26.819794, 1)
+material = ExtResource("3_0pdfi")
+
+[node name="outerwall3" type="CSGBox3D" parent="second floor/outerwall" unique_id=835390207]
+transform = Transform3D(-0.005712506, -0.012360356, -0.99990726, 0.0018691819, 0.9999217, -0.012371213, 0.9999819, -0.0019396793, -0.0056889555, 134.21365, 0.6186447, -110.96077)
+size = Vector3(223.68675, 28.057182, 1)
+material = ExtResource("3_0pdfi")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="second floor/outerwall/outerwall3" unique_id=1904674709]
+transform = Transform3D(0.9999731, 3.9115548e-08, -2.1001324e-07, -4.2375177e-08, 0.9999731, 8.4673957e-10, 1.9418076e-07, -6.17566e-07, 1, -1.8926544, -9.096354, -0.63308716)
+operation = 2
+size = Vector3(4.705078, 7.7893677, 2.4609375)
+
+[node name="outerwall2" type="CSGBox3D" parent="second floor/outerwall" unique_id=440007278]
+transform = Transform3D(-0.005712506, -0.012360356, -0.99990726, 0.0018691819, 0.9999217, -0.012371213, 0.9999819, -0.0019396793, -0.0056889555, -134.50476, 0, -110.95958)
+size = Vector3(223.68675, 26.819794, 1)
+material = ExtResource("3_0pdfi")
+
+[node name="outerwall4" type="CSGBox3D" parent="second floor/outerwall" unique_id=584227180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -221.64378)
+size = Vector3(269.01596, 26.819794, 1)
+material = ExtResource("3_0pdfi")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="second floor" unique_id=738199722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -428.9782, 38.787308, -155.71332)
+size = Vector3(286.97998, 1, 223.73743)
+material = ExtResource("4_4370r")
