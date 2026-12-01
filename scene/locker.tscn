@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://dia77ncc4558k"]
+
+[ext_resource type="Texture2D" uid="uid://b71ijkag3x5fg" path="res://assests/Metal055C_1K-JPG/Metal055C_1K-JPG_Displacement.jpg" id="1_3vr0h"]
+[ext_resource type="Script" uid="uid://pxsuu2sbquhf" path="res://scripts/locker.gd" id="1_7wadm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h5swy"]
+albedo_texture = ExtResource("1_3vr0h")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvt6b"]
+albedo_texture = ExtResource("1_3vr0h")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3u6km"]
+albedo_texture = ExtResource("1_3vr0h")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6tl5b"]
+albedo_texture = ExtResource("1_3vr0h")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tvt6b"]
+size = Vector3(1, 1.6791992, 0.43493652)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nw5el"]
+albedo_texture = ExtResource("1_3vr0h")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ph2vx"]
+albedo_texture = ExtResource("1_3vr0h")
+
+[sub_resource type="Animation" id="Animation_3vr0h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("door:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.971032, 1.0025768, -0.5314695)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("door:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.08587887, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_7wadm"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("door:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.98734546, 1.0025768, -0.5314695), Vector3(-0.024776876, 1.0025768, -0.5314695)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("door:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.08587887, 0), Vector3(0, -0.08587887, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_c38np"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("door:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.0025768, -0.5314695), Vector3(-0.971032, 1.0025768, -0.5314695)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("door:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.08587887, 0), Vector3(0, -0.08587887, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y6trl"]
+_data = {
+&"RESET": SubResource("Animation_3vr0h"),
+&"close": SubResource("Animation_7wadm"),
+&"open": SubResource("Animation_c38np")
+}
+
+[node name="Node3D" type="Node3D" unique_id=554441739]
+script = ExtResource("1_7wadm")
+
+[node name="floor" type="CSGBox3D" parent="." unique_id=693720162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09748232, 0)
+use_collision = true
+size = Vector3(1, 0.049072266, 1)
+material = SubResource("StandardMaterial3D_h5swy")
+
+[node name="hidemarker" type="Marker3D" parent="." unique_id=1416184759]
+transform = Transform3D(0.22586878, -0.9590519, 0.17088893, -0.9619345, -0.24727842, -0.11634305, 0.15383607, -0.13810554, -0.97839737, 0, 0.41736925, -0.27612364)
+rotation_edit_mode = 1
+
+[node name="roof" type="CSGBox3D" parent="." unique_id=616501468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8554019, 0)
+use_collision = true
+size = Vector3(1, 0.049072266, 1)
+material = SubResource("StandardMaterial3D_tvt6b")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=300694509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0025768, 0.4645996)
+use_collision = true
+size = Vector3(1, 1.7375488, 0.07080078)
+material = SubResource("StandardMaterial3D_3u6km")
+
+[node name="door" type="CSGBox3D" parent="." unique_id=1826956604]
+transform = Transform3D(0.9963148, 0, -0.085773356, 0, 1, 0, 0.085773356, 0, 0.9963148, -0.971032, 1.0025768, -0.5314695)
+use_collision = true
+size = Vector3(1, 1.7375488, 0.07080078)
+material = SubResource("StandardMaterial3D_6tl5b")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="door" unique_id=578069716]
+transform = Transform3D(-0.012459225, 0.99958587, 0.02568914, -0.9995923, -0.013111021, 0.025362398, 0.025688874, -0.025362294, 0.9993484, 0.008237775, 0.60406184, -0.0002091527)
+operation = 2
+radius = 0.064453125
+height = 0.6600342
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="door" unique_id=1394346836]
+transform = Transform3D(-0.012459225, 0.99958587, 0.02568914, -0.9995923, -0.013111021, 0.025362398, 0.025688874, -0.025362294, 0.9993484, 0.008237775, 0.44932294, -0.0002091527)
+operation = 2
+radius = 0.064453125
+height = 0.6600342
+
+[node name="interactionzone" type="Area3D" parent="door" unique_id=191896563]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="door/interactionzone" unique_id=848612216]
+transform = Transform3D(0.9999868, 0, -9.313226e-09, 0, 1, 0, 9.313226e-09, 0, 0.9999868, -7.450581e-09, 0.043701172, 0.02948004)
+shape = SubResource("BoxShape3D_tvt6b")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=284080003]
+transform = Transform3D(0.003524989, 0, 0.9999938, 0, 1, 0, -0.9999938, 0, 0.003524989, -0.5080077, 1.0025768, -0.055552088)
+use_collision = true
+size = Vector3(1.038208, 1.7375488, 0.015380859)
+material = SubResource("StandardMaterial3D_nw5el")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1940119706]
+transform = Transform3D(0.003524989, 0, 0.9999938, 0, 1, 0, -0.9999938, 0, 0.003524989, 0.48600185, 1.0025768, -0.036966998)
+use_collision = true
+size = Vector3(1.0010376, 1.7375488, 0.015380859)
+material = SubResource("StandardMaterial3D_ph2vx")
+
+[node name="exitmarker" type="Marker3D" parent="." unique_id=538514117]
+transform = Transform3D(0.22586878, -0.9590519, 0.17088893, -0.9619345, -0.24727842, -0.11634305, 0.15383607, -0.13810554, -0.97839737, 0, 0.41736925, -1.2003069)
+rotation_edit_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=550396991]
+libraries/ = SubResource("AnimationLibrary_y6trl")
+
+[connection signal="body_entered" from="door/interactionzone" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="door/interactionzone" to="." method="_on_body_exited"]

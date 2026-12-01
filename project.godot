@@ -26,7 +26,15 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
+<<<<<<< Updated upstream
 enabled=PackedStringArray()
+=======
+<<<<<<< HEAD
+enabled=PackedStringArray("res://addons/pivot-changer/plugin.cfg")
+=======
+enabled=PackedStringArray()
+>>>>>>> 8327ea190892ab37e6ef502d5f11b6cda05d84c3
+>>>>>>> Stashed changes
 
 [filesystem]
 
