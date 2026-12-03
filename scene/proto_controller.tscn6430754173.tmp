@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://bs72ogkvdd7d6"]
+
+[ext_resource type="Script" uid="uid://cwfdpisfqk4hq" path="res://scripts/proto_controller.gd" id="1_lme34"]
+[ext_resource type="PackedScene" uid="uid://cpjo4kvtv2s07" path="res://scene/swoard.tscn" id="2_mikyi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
+albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ucva2"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h5swy"]
+
+[sub_resource type="Animation" id="Animation_mikyi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D/swoard:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.09414327, -2.8044114, 0.43738055)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Camera3D/swoard:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.63273257, -0.22963133, 0.17818047)]
+}
+
+[sub_resource type="Animation" id="Animation_1rtlo"]
+resource_name = "attack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D/swoard:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.45767784, -1.321806, 0.43738055), Vector3(-0.45767784, -1.321806, 0.43738055)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Camera3D/swoard:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.3551143, -1.9255999, 0.6003525), Vector3(-1.3551143, 0.85888135, 0.6003525)]
+}
+
+[sub_resource type="Animation" id="Animation_rhrfh"]
+resource_name = "idle"
+length = 1.0333333
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head/Camera3D/swoard:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.09414327, -2.6775193, 0.43738055), Vector3(-0.09414327, -2.8044114, 0.43738055)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head/Camera3D/swoard:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.6506216, -0.1623302, 0.065818675), Vector3(-0.63273257, -0.22963133, 0.17818047)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bqoe2"]
+_data = {
+&"RESET": SubResource("Animation_mikyi"),
+&"attack": SubResource("Animation_1rtlo"),
+&"idle": SubResource("Animation_rhrfh")
+}
+
+[node name="ProtoController" type="CharacterBody3D" unique_id=300225794 groups=["Player"]]
+script = ExtResource("1_lme34")
+can_sprint = true
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1453415072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_iof21")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ucva2")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=507714189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_iof21")
+debug_color = Color(0.94707364, 0.16526717, 0.43103316, 0.41960785)
+
+[node name="Head" type="Node3D" parent="." unique_id=65837433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=656241920]
+
+[node name="swoard" parent="Head/Camera3D" unique_id=1608947111 instance=ExtResource("2_mikyi")]
+transform = Transform3D(0.98219025, -0.040115368, -0.18355484, 0.1429282, 0.79364717, 0.5913503, 0.12195557, -0.6070541, 0.7852462, -0.09414327, -2.8044114, 0.43738055)
+
+[node name="sworddamage" type="Area3D" parent="Head/Camera3D/swoard" unique_id=1913845191]
+unique_name_in_owner = true
+
+[node name="sworddamagearea" type="CollisionShape3D" parent="Head/Camera3D/swoard/sworddamage" unique_id=1324856156]
+transform = Transform3D(0.9999991, 3.7252903e-08, -7.450581e-09, 1.1175871e-07, 1, 5.066395e-07, -2.0861626e-07, 3.2782555e-07, 0.9999992, 0.4832951, 2.5201998, 0.3239983)
+shape = SubResource("CapsuleShape3D_h5swy")
+debug_color = Color(0.99215686, 0, 0.09019608, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1555301427]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_bqoe2")
+autoplay = &"idle"
+playback_default_blend_time = 0.1
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

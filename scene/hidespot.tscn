@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://c060r8b7vypkv"]
 
 [ext_resource type="Texture2D" uid="uid://ckarxcjwikoof" path="res://assests/locker/low_poly_old_locker_0.png" id="1_0ifsu"]
+[ext_resource type="Script" uid="uid://pxsuu2sbquhf" path="res://scripts/locker.gd" id="1_iixjo"]
 [ext_resource type="Texture2D" uid="uid://dq6e8nihw7xjy" path="res://assests/locker/low_poly_old_locker_1.png" id="2_iixjo"]
 [ext_resource type="Texture2D" uid="uid://d3ak1i0fgch30" path="res://assests/locker/low_poly_old_locker_2.png" id="3_hkn65"]
 
@@ -55,9 +56,10 @@ shadow_mesh = SubResource("ArrayMesh_ii8t5")
 size = Vector3(1.1279907, 1.7867432, 1.0916443)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tvt6b"]
-size = Vector3(1, 1.7940216, 0.08099365)
+size = Vector3(1, 1.7940216, 0.5188904)
 
-[node name="hidespot" type="Node3D" unique_id=1544417175]
+[node name="hidespot" type="Node3D" unique_id=1544417175 groups=["interactables"]]
+script = ExtResource("1_iixjo")
 
 [node name="RootNode" type="Node3D" parent="." unique_id=1146553810]
 transform = Transform3D(0.018014034, 0, 0, 0, 0.009044723, 0, 0, 0, 0.023087334, 0, 0, 0.39207828)
@@ -85,6 +87,6 @@ shape = SubResource("BoxShape3D_h5swy")
 [node name="interact zone" type="Area3D" parent="." unique_id=168640690]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="interact zone" unique_id=585771401]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9069748, 0.9448284)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9069748, 1.1637768)
 shape = SubResource("BoxShape3D_tvt6b")
 debug_color = Color(1, 0.42419595, 0.69530374, 0.41960785)

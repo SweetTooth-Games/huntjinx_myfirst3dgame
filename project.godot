@@ -36,6 +36,7 @@ import/blender/enabled=false
 
 enemies=""
 Player=""
+interactables=""
 
 [input]
 

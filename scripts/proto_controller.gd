@@ -20,7 +20,7 @@ extends CharacterBody3D
 ## Speed of jump.
 @export var jump_velocity = 8
 ## How fast do we run?
-@export var sprint_speed = 100
+@export var sprint_speed = 30
 ## How fast do we freefly?
 @export var freefly_speed : float = 25.0
 
@@ -57,11 +57,10 @@ var is_attacking: bool = false
 @onready var sworddamage: Area3D = %sworddamage
 var is_hidden: bool = false
 var hidespot: Node3D = null
-
+var object_in_range = null
+var is_transitioning 
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	
 	check_input_mappings()
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
@@ -69,6 +68,17 @@ func _ready() -> void:
 		swoard.hide()
 
 func _unhandled_input(event: InputEvent) -> void:
+	
+	if event.is_action_pressed("interact") and object_in_range:
+		if is_transitioning:
+			return
+	
+		if not is_hidden:
+			#set hidspot to object_in_range
+			enter_hiding(object_in_range.hidemarker)
+		else :
+			exit_hiding(object_in_range.exitmarker)
+
 	# Mouse capturing
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		capture_mouse()
@@ -86,9 +96,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			disable_freefly()
 			
-		if event.is_action_pressed("interact"):
-			if is_hiding and hidespot:
-				hidespot.toggle_hide(self)
 
 func _physics_process(delta: float) -> void:
 	# If freeflying, handle freefly and nothing else
@@ -212,3 +219,21 @@ func attack():
 		print(body.get_groups())
 		if body.is_in_group("enemies"):
 			body.queue_free()
+			
+
+func _on_body_entered(body: Node3D) -> void:
+	if body.is_in_group("interactables"):
+		object_in_range = body
+	
+
+func _on_body_exited(body: Node3D) -> void:
+	if body == object_in_range:
+		object_in_range = null
+
+func enter_hiding(_firstmarker: Marker3D):
+	pass
+	#place player in hide marker
+
+func exit_hiding(_secondmarker: Marker3D):
+	pass
+	#place player outside locker
