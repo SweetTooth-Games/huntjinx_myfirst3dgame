@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cncfx1kovnjgt"]
 
+[ext_resource type="Script" uid="uid://sukki5lwd65i" path="res://scripts/levelone.gd" id="1_kme5k"]
 [ext_resource type="Material" uid="uid://bedgvc1tuf6uv" path="res://assests/backrooms-level-0/floor.tres" id="1_l3ar7"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://scene/proto_controller.tscn" id="2_ajvav"]
 [ext_resource type="PackedScene" uid="uid://dd087y86fsgm5" path="res://scene/elevatorexit.tscn" id="2_gwcin"]
@@ -15,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://b1i5ss63rwc7s" path="res://scene/couch.tscn" id="11_gh6c2"]
 [ext_resource type="PackedScene" uid="uid://c5inqa0c8lc44" path="res://scene/plant.tscn" id="14_fg2ej"]
 [ext_resource type="PackedScene" uid="uid://c060r8b7vypkv" path="res://scene/hidespot.tscn" id="15_fg2ej"]
+[ext_resource type="PackedScene" uid="uid://ckc3c3p26ts15" path="res://scene/key.tscn" id="17_vwuxi"]
 
 [sub_resource type="Sky" id="Sky_gh6c2"]
 
@@ -54,7 +56,111 @@ albedo_texture = ExtResource("2_nypmm")
 normal_enabled = true
 normal_texture = ExtResource("3_iai67")
 
+[sub_resource type="Animation" id="Animation_fg2ej"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cutscene:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-490.4052, 23.162405, -155.18237)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("cutscene:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.02731213, 1.5507607, -0.032690294)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("cutscene")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_kme5k"]
+resource_name = "delete wall"
+length = 3.0666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cutscene:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.99),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-490.4052, 23.162405, -155.18237), Vector3(-450.80164, 23.162405, -155.18237)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("cutscene:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.02731213, 1.5507607, -0.032690294), Vector3(0.032700945, 1.5619673, 0.3365816)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("cutscene")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ProtoController/Head/Camera3D")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2.7666667),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vwuxi"]
+_data = {
+&"RESET": SubResource("Animation_fg2ej"),
+&"delete wall": SubResource("Animation_kme5k")
+}
+
 [node name="levelone" type="Node3D" unique_id=1080276532]
+script = ExtResource("1_kme5k")
 
 [node name="s" type="WorldEnvironment" parent="." unique_id=1995987643]
 environment = SubResource("Environment_gh6c2")
@@ -89,6 +195,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.50224, 4.110262, 15.33719
 [node name="ProtoController" parent="." unique_id=300225794 instance=ExtResource("2_ajvav")]
 transform = Transform3D(0.9987139, -0.021021534, 0.0461372, 0.020560429, 0.999734, 0.010446339, -0.04634455, -0.009484319, 0.9988805, -68.69407, 3.7492862, 16.390102)
 can_attack = false
+
+[node name="swoard" parent="ProtoController/Head/Camera3D" parent_id_path=PackedInt32Array(300225794, 656241920) index="0" unique_id=1608947111]
+transform = Transform3D(0.9821902, -0.040115368, -0.18355484, 0.1429282, 0.79364717, 0.5913503, 0.121955566, -0.6070541, 0.7852462, -0.09414327, -2.8044114, 0.43738055)
 
 [node name="first floor" type="CSGCombiner3D" parent="." unique_id=608170203]
 transform = Transform3D(-0.005800903, 0, 0.99998325, 0, 1, 0, -0.99998325, 0, -0.005800903, -23.038347, 3.26474, -211.57156)
@@ -177,9 +286,9 @@ material = ExtResource("3_0pdfi")
 [node name="CSGBox3D" type="CSGBox3D" parent="first floor/roomone/outerwall/CSGBox3D" unique_id=74374099]
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="first floor/roomone/outerwall/CSGBox3D" unique_id=1546096280]
-transform = Transform3D(0.9957049, 0.0003515473, 0.0924927, -0.00034923933, 0.99999994, -4.094195e-05, -0.092492715, 8.556072e-06, 0.99571335, -1.5408287, -2.738083, -0.102194786)
+transform = Transform3D(0.9957049, 0.0003515486, 0.0924927, -0.00034923933, 0.99999994, -4.0930543e-05, -0.092492715, 8.561621e-06, 0.99571335, -1.542347, -7.037491, -0.10223389)
 operation = 2
-size = Vector3(7.8446045, 6.175415, 10.690063)
+size = Vector3(7.8446045, 14.774231, 10.690063)
 
 [node name="wall4" type="CSGBox3D" parent="first floor/roomone" unique_id=304994166]
 transform = Transform3D(-0.0026635285, -0.9528691, -0.0009604407, 0.023139436, -0.0010259714, 0.9525818, -0.95258874, 0.002638503, 0.023145145, -67.46946, 8.020071, -226.1177)
@@ -231,9 +340,9 @@ size = Vector3(69.234436, 8.985023, 1.0953064)
 material = ExtResource("3_0pdfi")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="first floor/roomone/rightwalls/wall5" unique_id=74702475]
-transform = Transform3D(0.9999873, -2.7939677e-08, 2.7474016e-08, 7.0780516e-08, 0.9999887, -1.7644197e-10, 5.5879354e-09, 1.9826984e-10, 1, 23.828438, 0.6209693, -0.94841194)
+transform = Transform3D(0.9999787, -4.656613e-09, -3.958121e-08, 7.706694e-08, 0.9999801, -3.0377123e-10, 1.6763806e-08, 6.366463e-11, 1, 21.55169, 0.62097025, -0.94841194)
 operation = 2
-size = Vector3(4.0598755, 8.627258, 5.557373)
+size = Vector3(8.613434, 8.627258, 5.557373)
 material = SubResource("StandardMaterial3D_tvt6b")
 
 [node name="wall7" type="CSGBox3D" parent="first floor/roomone/rightwalls" unique_id=888422208]
@@ -282,7 +391,7 @@ size = Vector3(0.6416133, 39.14013, 8.565857)
 material = SubResource("StandardMaterial3D_h5swy")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="first floor/roomone/innerwalls4/innerwalls6" unique_id=406795089]
-transform = Transform3D(0.99844146, 0.050310854, 0.023982573, -0.024754483, 0.014773343, 0.99956787, 0.049936645, -0.9986078, 0.0159958, -0.022850037, -0.0067157745, 0.45402312)
+transform = Transform3D(0.99844253, 0.05031002, 0.02398292, -0.024754517, 0.014772948, 0.9995518, 0.049936716, -0.9985913, 0.015995696, -0.022842407, -0.0067157745, 0.45402336)
 operation = 2
 radius = 1.8779297
 height = 6.4127197
@@ -557,9 +666,9 @@ size = Vector3(86.765305, 9.425072, 1.395752)
 material = ExtResource("3_0pdfi")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="first floor/secondroom/innerwall13" unique_id=1027132694]
-transform = Transform3D(1, -1.6152626e-08, -5.5413693e-08, -1.4209945e-08, 1.0000111, -7.450581e-09, 3.678724e-08, 2.6077032e-08, 1.0000111, -2.0294495, 0.55260754, -0.20730591)
+transform = Transform3D(1, -1.0433723e-08, -6.6589564e-08, -1.4209945e-08, 1.0000136, -1.8626451e-09, 3.678724e-08, 3.7252903e-08, 1.0000136, -7.318756, 0.552608, -0.20732117)
 operation = 2
-size = Vector3(5.040039, 8.552063, 4.8276367)
+size = Vector3(15.618652, 8.552063, 4.8276367)
 
 [node name="innerwall12" type="CSGBox3D" parent="first floor/secondroom" unique_id=1361947234]
 transform = Transform3D(0.009875746, 0.0029722266, -0.9999468, 0.0024393387, 0.99998516, 0.0029966594, 0.99992824, -0.0024686544, 0.009867027, 94.32484, -0.53864336, 25.034271)
@@ -639,7 +748,7 @@ size = Vector3(9.782349, 8.622437, 7.812317)
 use_collision = true
 
 [node name="celing" type="CSGBox3D" parent="second floor" unique_id=738199722]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -422.60016, 38.787308, -155.71332)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -422.62167, 38.787315, -155.49947)
 size = Vector3(274.22388, 1, 223.73743)
 material = ExtResource("4_4370r")
 
@@ -674,9 +783,9 @@ size = Vector3(223.14584, 29.11354, 0.12890625)
 material = ExtResource("3_0pdfi")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="second floor/innerlabrinth" unique_id=2115782244]
-transform = Transform3D(1, 0, 0, 1.3783574e-07, 1, 0, -1.937151e-07, 0, 1, -5.3160706, -7.25259, 0.14712524)
+transform = Transform3D(1, 0, 0, 1.9930303e-07, 1, 0, -1.937151e-07, 0, 1, -4.9890137, -3.5995216, 0.14709473)
 operation = 2
-size = Vector3(11.631836, 15.505127, 0.75034714)
+size = Vector3(32.067383, 22.81128, 0.75034714)
 
 [node name="colum" type="CSGBox3D" parent="second floor/innerlabrinth" unique_id=2008031054]
 transform = Transform3D(-0.024752228, 0.0053166095, -0.99969083, 0.0054775123, 0.99997866, 0.005182524, 0.99968284, -0.0053472416, -0.024782326, -66.44331, -0.15192223, -26.408081)
@@ -694,12 +803,9 @@ size = Vector3(1, 200.53537, 27.689598)
 material = ExtResource("3_0pdfi")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="second floor/innerlabrinth/innerlabrinth" unique_id=1899679180]
-transform = Transform3D(1, -2.0861626e-07, -5.2852556e-08, 2.9802322e-08, 0.9999998, 1.0756776e-07, 1.3969839e-09, 7.916242e-09, 1, -1.0474243, 4.769989, 2.0769882)
+transform = Transform3D(0.99999964, -2.4437904e-06, 1.14087015e-08, -5.9604645e-08, 0.99999464, 5.6577846e-08, 7.450581e-09, 1.7462298e-08, 0.99999547, -1.0473328, 13.4470825, 2.496704)
 operation = 2
-size = Vector3(11.658081, 10.539917, 22.709534)
-
-[node name="hidespot" parent="second floor/innerlabrinth" unique_id=1544417175 instance=ExtResource("15_fg2ej")]
-transform = Transform3D(0.06017038, 0.0052664895, -0.99817437, -0.00023669738, 0.9999864, 0.0052617798, 0.99818826, -8.0338024e-05, 0.06017079, 110.325775, -15.071416, -42.78711)
+size = Vector3(11.658081, 27.894104, 23.54898)
 
 [node name="innerlabeinth" type="CSGBox3D" parent="second floor/innerlabrinth" unique_id=1518453387]
 transform = Transform3D(0.18569316, 0.9823012, -0.025374476, -0.029259266, -0.020284489, -0.999384, -0.9821907, 0.18631464, 0.02497403, 73.966606, -1.9708366, 87.305725)
@@ -712,9 +818,14 @@ size = Vector3(1, 61.140564, 27.845657)
 material = ExtResource("3_0pdfi")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="second floor/innerlabrinth/innerlabeinth2" unique_id=1512375071]
-transform = Transform3D(0.99997056, 4.5076013e-07, 1.3411045e-07, -6.3329935e-08, 0.9999735, -1.0128133e-08, -2.2351742e-07, 4.17931e-08, 0.99996495, 4.4302216, -3.327179, 2.486946)
+transform = Transform3D(0.99996763, 5.662441e-07, 8.940697e-08, 1.937151e-07, 0.99997056, -2.8521754e-08, -3.1106174e-07, 3.434252e-08, 0.9999562, 3.9783173, 12.476105, 2.5328617)
 operation = 2
-size = Vector3(12.629883, 12.068726, 21.641357)
+size = Vector3(12.629883, 22.571594, 21.641357)
+
+[node name="exit wall" type="CSGBox3D" parent="second floor/innerlabrinth" unique_id=784550989]
+transform = Transform3D(0.0066632084, 0.009905668, -0.9999425, -0.99999577, -0.00364619, -0.006697599, -0.0037142453, 0.9999672, 0.009881394, 3.1022186, -1.8325863, 150.51947)
+size = Vector3(27.10019, 3.09425, 229.17441)
+material = ExtResource("3_0pdfi")
 
 [node name="2 floor" type="CSGBox3D" parent="second floor" unique_id=88757768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -423.47305, 11.3892975, -155.30688)
@@ -726,5 +837,20 @@ transform = Transform3D(0.92575985, 0, -0.37811196, 0, 1, 0, 0.37811196, 0, 0.92
 operation = 2
 size = Vector3(5.073181, 1, 12.340088)
 
+[node name="cutscene" type="Camera3D" parent="." unique_id=1432290287]
+transform = Transform3D(0.01913114, 0.027943471, 0.9994264, -0.03267228, 0.9990928, -0.027308734, -0.99928296, -0.03213109, 0.02002677, -490.4052, 23.162405, -155.18237)
+
 [node name="hidespot" parent="." unique_id=1752559284 instance=ExtResource("15_fg2ej")]
 transform = Transform3D(-0.00023230165, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -0.00023230165, -29.713968, 3.7814343, -8.611752)
+visible = false
+
+[node name="hidespot" parent="hidespot" unique_id=1544417175 instance=ExtResource("15_fg2ej")]
+transform = Transform3D(0.045170914, 2.0696622e-09, -0.9989794, 0, 1.0000002, 4.974936e-10, 0.9989795, -2.958462e-11, 0.045170914, -36.605835, 8.107859, 286.04556)
+
+[node name="cutsceneplayer" type="AnimationPlayer" parent="." unique_id=1732638094]
+libraries/ = SubResource("AnimationLibrary_vwuxi")
+
+[node name="key" parent="." unique_id=1223805 instance=ExtResource("17_vwuxi")]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, -70.062515, 3.9545841, 0)
+
+[editable path="ProtoController"]

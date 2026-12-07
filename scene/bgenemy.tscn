@@ -5623,4 +5623,3 @@ shape = SubResource("BoxShape3D_h5swy")
 
 [node name="enemy sight" type="RayCast3D" parent="." unique_id=353777393]
 transform = Transform3D(99.11034, 0, 0, 0, 1.686021, 1.1920929e-07, 0, -5.5879354e-09, 65.162575, -0.12660962, 3.3419867, 2.4311485)
-visible = false

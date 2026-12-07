@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ckc3c3p26ts15"]
 
 [ext_resource type="Texture2D" uid="uid://cc081fk4xd4ls" path="res://assests/key/key_with_ring_and_tag_0.jpg" id="1_bmgkx"]
+[ext_resource type="Script" uid="uid://cibhicw0t43oa" path="res://scripts/key.gd" id="1_tqeod"]
 [ext_resource type="Texture2D" uid="uid://bwhesdykwyrhm" path="res://assests/key/key_with_ring_and_tag_1.png" id="2_tqeod"]
 [ext_resource type="Texture2D" uid="uid://dom5gie1wudln" path="res://assests/key/key_with_ring_and_tag_2.png" id="3_gl7vp"]
 [ext_resource type="Texture2D" uid="uid://cmx4x3h2dd7pq" path="res://assests/key/key_with_ring_and_tag_3.jpg" id="4_hn53d"]
@@ -210,6 +211,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ogg1y")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_tvt6b"]
+size = Vector3(178.11966, 175.75339, 298.8725)
+
 [sub_resource type="Animation" id="Animation_q28rn"]
 length = 0.001
 tracks/0/type = "value"
@@ -235,6 +239,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(0, 0, -1.7265283)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape3D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_thijh"]
@@ -266,17 +282,58 @@ tracks/1/keys = {
 "values": [Vector3(0, 0, -3.0076232), Vector3(0, 0, -1.7265283)]
 }
 
+[sub_resource type="Animation" id="Animation_gl7vp"]
+resource_name = "pickup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RootNode:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RootNode:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -3.0076232)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape3D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_56wap"]
 _data = {
 &"RESET": SubResource("Animation_q28rn"),
-&"idle": SubResource("Animation_thijh")
+&"idle": SubResource("Animation_thijh"),
+&"pickup": SubResource("Animation_gl7vp")
 }
 
-[node name="key" type="Node3D" unique_id=784219700]
+[node name="key" type="Area3D" unique_id=1223805]
 transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+script = ExtResource("1_tqeod")
 
 [node name="RootNode" type="Node3D" parent="." unique_id=169528591]
-transform = Transform3D(-0.15510324, 0.9878983, 0, -0.9878983, -0.15510324, 0, 0, 0, 1, 0, 0, 67.121956)
+transform = Transform3D(-0.15510322, 0.98789823, 0, -0.98789823, -0.15510322, 0, 0, 0, 1, 0, 0, 67.121956)
 
 [node name="Key" type="Node3D" parent="RootNode" unique_id=1969762109]
 transform = Transform3D(10, 0, 0, 0, -1.3315805e-06, 10, 0, -10, -1.3315805e-06, 0, 0, 0)
@@ -305,6 +362,12 @@ transform = Transform3D(10, 0, 0, 0, -1.3315805e-06, 10, 0, -10, -1.3315805e-06,
 transform = Transform3D(0.0021982747, 0.0053494684, 0.0026117782, -0.00591778, 0.0022661248, 0.00033936393, -0.00064658927, -0.0025531303, 0.0057735653, 0, 18.671228, 2.4862243e-06)
 mesh = SubResource("ArrayMesh_fyne8")
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=57025768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.599274, 6.137147, -163.28018)
+shape = SubResource("BoxShape3D_tvt6b")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=614999552]
 libraries/ = SubResource("AnimationLibrary_56wap")
 autoplay = &"idle"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
