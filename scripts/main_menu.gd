@@ -9,7 +9,7 @@ extends Node3D
 
 ######Start game################
 func _on_play_pressed() -> void:
-	get_tree().change_scene_to_file("res://scene/game.tscn")
+	get_tree().change_scene_to_file("res://menu/controllsmenu.tscn")
 
 #######load save###############
 func _on_load_game_pressed() -> void:

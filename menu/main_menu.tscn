@@ -1096,21 +1096,11 @@ theme_override_font_sizes/font_size = 25
 text = "Play"
 metadata/_edit_use_anchors_ = true
 
-[node name="load game" type="Button" parent="." unique_id=1320977113]
-offset_left = 16.0
-offset_top = 336.0
-offset_right = 214.0
-offset_bottom = 379.0
-scale = Vector2(1, 1.2400012)
-theme_override_font_sizes/font_size = 25
-text = "Continue
-"
-
 [node name="settings" type="Button" parent="." unique_id=1763920979]
-offset_left = 16.0
-offset_top = 403.0
-offset_right = 214.0
-offset_bottom = 446.0
+offset_left = 17.0
+offset_top = 339.0
+offset_right = 215.0
+offset_bottom = 382.0
 scale = Vector2(1, 1.2400012)
 theme_override_font_sizes/font_size = 25
 text = "Settings
@@ -1118,10 +1108,10 @@ text = "Settings
 "
 
 [node name="quit" type="Button" parent="." unique_id=1360546004]
-offset_left = 14.0
-offset_top = 469.0
-offset_right = 212.0
-offset_bottom = 512.0
+offset_left = 18.0
+offset_top = 408.0
+offset_right = 216.0
+offset_bottom = 451.0
 scale = Vector2(1, 1.2400012)
 theme_override_font_sizes/font_size = 25
 text = "Quit
@@ -1129,6 +1119,5 @@ text = "Quit
 "
 
 [connection signal="pressed" from="play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="load game" to="." method="_on_load_game_pressed"]
 [connection signal="pressed" from="settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]

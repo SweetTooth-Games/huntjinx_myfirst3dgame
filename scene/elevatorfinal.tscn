@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bp2cqeodoq0l4"]
 
-[ext_resource type="Script" uid="uid://b0ye3yhi0wq0w" path="res://scripts/elevator.gd" id="1_nt5nf"]
+[ext_resource type="Script" uid="uid://b5sjycd78x4ig" path="res://scripts/elevatorfinal.gd" id="1_nt5nf"]
 [ext_resource type="Material" path="res://assests/Metal055C_1K-JPG/Metal055C_1K-JPG.tres" id="2_1drji"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvt6b"]

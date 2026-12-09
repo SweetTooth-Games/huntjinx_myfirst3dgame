@@ -12,6 +12,7 @@ config_version=5
 
 config/name="3d project"
 run/main_scene="uid://bs00lx8ohlqif"
+config/custom_user_dir_name="saveandload"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

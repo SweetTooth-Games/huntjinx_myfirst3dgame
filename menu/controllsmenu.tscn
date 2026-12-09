@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dpjebwa0o4rwf"]
+
+[ext_resource type="Script" uid="uid://ehe7fd1wivkr" path="res://scripts/controllsmenu.gd" id="1_cgv5t"]
+
+[sub_resource type="Theme" id="Theme_h5swy"]
+
+[sub_resource type="Theme" id="Theme_3u6km"]
+
+[sub_resource type="Theme" id="Theme_6tl5b"]
+
+[sub_resource type="Theme" id="Theme_ph2vx"]
+
+[node name="controllsmenu" type="Control" unique_id=1826979020]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cgv5t")
+
+[node name="Panel" type="Panel" parent="." unique_id=791984367]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="title" type="Label" parent="Panel" unique_id=628790600]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 69.0
+grow_horizontal = 2
+theme = SubResource("Theme_h5swy")
+theme_override_font_sizes/font_size = 50
+text = "how to play"
+horizontal_alignment = 1
+
+[node name="intro" type="Label" parent="Panel" unique_id=106324350]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.287
+anchor_right = 0.5
+anchor_bottom = 0.287
+offset_left = -545.0
+offset_top = -104.976
+offset_right = 542.0
+offset_bottom = -8.975998
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_3u6km")
+theme_override_font_sizes/font_size = 30
+text = "Hi! and welcome to My First 3D Game! My name is Jinx or SweetToothGamez and I'll be teaching you how to play!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="how to" type="Label" parent="Panel" unique_id=305905649]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.194
+anchor_top = 0.27600002
+anchor_right = 0.194
+anchor_bottom = 0.27600002
+offset_left = -0.4880066
+offset_top = 0.15197754
+offset_right = 685.51196
+offset_bottom = 177.15198
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_6tl5b")
+theme_override_font_sizes/font_size = 30
+text = "Use WASD or the arrows to move.
+SPACE to jump and SHIFT to sprint
+Z lets you swing your sword and ESC is to pause"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="play" type="Button" parent="Panel" unique_id=1958017544]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -152.0
+offset_top = -176.0
+offset_right = 127.0
+offset_bottom = -101.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_ph2vx")
+theme_override_font_sizes/font_size = 30
+text = "Play
+"
+
+[connection signal="pressed" from="Panel/play" to="." method="_on_play_pressed"]
