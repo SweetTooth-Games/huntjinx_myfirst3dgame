@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://42d5gxuap87w"]
 
+[ext_resource type="Script" uid="uid://dx7vo0yy3c882" path="res://scripts/pause.gd" id="1_dowyw"]
+
+[sub_resource type="Theme" id="Theme_h5swy"]
+
+[sub_resource type="Theme" id="Theme_tvt6b"]
+
 [node name="pause" type="Control" unique_id=222396258]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +13,48 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_dowyw")
+
+[node name="Panel" type="Panel" parent="." unique_id=277500199]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel" unique_id=18441851]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 85.0
+grow_horizontal = 2
+theme = SubResource("Theme_h5swy")
+theme_override_font_sizes/font_size = 100
+text = "pause"
+horizontal_alignment = 1
+
+[node name="play" type="Button" parent="Panel" unique_id=1475754033]
+layout_mode = 0
+offset_left = 458.0
+offset_top = 185.0
+offset_right = 698.0
+offset_bottom = 256.0
+theme = SubResource("Theme_tvt6b")
+theme_override_font_sizes/font_size = 40
+text = "continue"
+
+[node name="quit" type="Button" parent="Panel" unique_id=7196845]
+layout_mode = 0
+offset_left = 457.0
+offset_top = 368.0
+offset_right = 697.0
+offset_bottom = 439.0
+theme = SubResource("Theme_tvt6b")
+theme_override_font_sizes/font_size = 40
+text = "Quit
+
+"
+
+[connection signal="pressed" from="Panel/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Panel/quit" to="." method="_on_quit_pressed"]
