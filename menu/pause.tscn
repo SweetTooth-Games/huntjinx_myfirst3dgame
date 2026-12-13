@@ -4,6 +4,8 @@
 
 [sub_resource type="Theme" id="Theme_h5swy"]
 
+[sub_resource type="Theme" id="Theme_3u6km"]
+
 [sub_resource type="Theme" id="Theme_tvt6b"]
 
 [node name="pause" type="Control" unique_id=222396258]
@@ -34,7 +36,19 @@ theme_override_font_sizes/font_size = 100
 text = "pause"
 horizontal_alignment = 1
 
+[node name="Label" type="Label" parent="Panel/Label" unique_id=1740543496]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 209.0
+offset_right = 1014.0
+offset_bottom = 300.0
+theme = SubResource("Theme_3u6km")
+theme_override_font_sizes/font_size = 49
+text = "To unpause just press esc again XP"
+horizontal_alignment = 1
+
 [node name="play" type="Button" parent="Panel" unique_id=1475754033]
+visible = false
 layout_mode = 0
 offset_left = 458.0
 offset_top = 185.0
@@ -46,10 +60,10 @@ text = "continue"
 
 [node name="quit" type="Button" parent="Panel" unique_id=7196845]
 layout_mode = 0
-offset_left = 457.0
-offset_top = 368.0
-offset_right = 697.0
-offset_bottom = 439.0
+offset_left = 384.0
+offset_top = 377.0
+offset_right = 823.0
+offset_bottom = 470.0
 theme = SubResource("Theme_tvt6b")
 theme_override_font_sizes/font_size = 40
 text = "Quit

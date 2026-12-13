@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://sukki5lwd65i" path="res://scripts/levelone.gd" id="1_kme5k"]
 [ext_resource type="Material" uid="uid://bedgvc1tuf6uv" path="res://assests/backrooms-level-0/floor.tres" id="1_l3ar7"]
+[ext_resource type="PackedScene" uid="uid://42d5gxuap87w" path="res://menu/pause.tscn" id="2_1jk5m"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://scene/proto_controller.tscn" id="2_ajvav"]
 [ext_resource type="PackedScene" uid="uid://dd087y86fsgm5" path="res://scene/elevatorexit.tscn" id="2_gwcin"]
 [ext_resource type="Texture2D" uid="uid://corlyuogcfi5s" path="res://assests/backrooms-level-0/textures/bwa_7.jpeg" id="2_nypmm"]
@@ -15,7 +16,6 @@
 [ext_resource type="PackedScene" uid="uid://bvhtnr47kvkws" path="res://scene/desk.tscn" id="8_yss8d"]
 [ext_resource type="PackedScene" uid="uid://b1i5ss63rwc7s" path="res://scene/couch.tscn" id="11_gh6c2"]
 [ext_resource type="PackedScene" uid="uid://c5inqa0c8lc44" path="res://scene/plant.tscn" id="14_fg2ej"]
-[ext_resource type="PackedScene" uid="uid://c060r8b7vypkv" path="res://scene/hidespot.tscn" id="15_fg2ej"]
 [ext_resource type="PackedScene" uid="uid://ckc3c3p26ts15" path="res://scene/key.tscn" id="17_vwuxi"]
 
 [sub_resource type="Sky" id="Sky_gh6c2"]
@@ -162,6 +162,9 @@ _data = {
 [node name="levelone" type="Node3D" unique_id=1080276532]
 script = ExtResource("1_kme5k")
 
+[node name="pause" parent="." unique_id=222396258 instance=ExtResource("2_1jk5m")]
+visible = false
+
 [node name="s" type="WorldEnvironment" parent="." unique_id=1995987643]
 environment = SubResource("Environment_gh6c2")
 
@@ -197,7 +200,7 @@ transform = Transform3D(0.9987139, -0.021021534, 0.0461372, 0.020560429, 0.99973
 can_attack = false
 
 [node name="swoard" parent="ProtoController/Head/Camera3D" parent_id_path=PackedInt32Array(300225794, 656241920) index="0" unique_id=1608947111]
-transform = Transform3D(0.9821901, -0.040115368, -0.18355484, 0.14292817, 0.79364717, 0.5913503, 0.12195555, -0.6070541, 0.7852462, -0.09414327, -2.8044114, 0.43738055)
+transform = Transform3D(0.98218995, -0.040115368, -0.18355484, 0.14292815, 0.79364717, 0.5913503, 0.12195554, -0.6070541, 0.7852462, -0.09414327, -2.8044114, 0.43738055)
 
 [node name="first floor" type="CSGCombiner3D" parent="." unique_id=608170203]
 transform = Transform3D(-0.005800903, 0, 0.99998325, 0, 1, 0, -0.99998325, 0, -0.005800903, -23.038347, 3.26474, -211.57156)
@@ -838,14 +841,7 @@ operation = 2
 size = Vector3(5.073181, 1, 12.340088)
 
 [node name="cutscene" type="Camera3D" parent="." unique_id=1432290287]
-transform = Transform3D(0.01913114, 0.027943468, 0.9994264, -0.03267228, 0.9990927, -0.027308734, -0.99928296, -0.032131087, 0.02002677, -490.4052, 23.162405, -155.18237)
-
-[node name="hidespot" parent="." unique_id=1752559284 instance=ExtResource("15_fg2ej")]
-transform = Transform3D(-0.00023230165, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -0.00023230165, -29.713968, 3.7814343, -8.611752)
-visible = false
-
-[node name="hidespot" parent="hidespot" unique_id=1544417175 instance=ExtResource("15_fg2ej")]
-transform = Transform3D(0.045170914, 2.0696622e-09, -0.9989794, 0, 1.0000002, 4.974936e-10, 0.9989795, -2.958462e-11, 0.045170914, -36.605835, 8.107859, 286.04556)
+transform = Transform3D(0.01913114, 0.027943466, 0.9994264, -0.03267228, 0.9990926, -0.027308734, -0.99928296, -0.032131083, 0.02002677, -490.4052, 23.162405, -155.18237)
 
 [node name="cutsceneplayer" type="AnimationPlayer" parent="." unique_id=1732638094]
 libraries/ = SubResource("AnimationLibrary_vwuxi")
