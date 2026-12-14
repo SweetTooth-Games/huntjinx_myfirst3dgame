@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://clrwyv56s46g0"]
+
+[ext_resource type="Script" uid="uid://dd5j4wpucy1c6" path="res://scripts/actionable.gd" id="1_0siw6"]
+
+[node name="actionable" type="Area3D" unique_id=586459740]
+script = ExtResource("1_0siw6")

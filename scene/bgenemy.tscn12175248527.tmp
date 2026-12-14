@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://2mkarhfi7uu7"]
+
+[ext_resource type="Script" uid="uid://b0lubu12x4g2b" path="res://scripts/bgenemy.gd" id="1_hn2r0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvt6b"]
+albedo_color = Color(0.88109094, 0.15787172, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_h5swy"]
+material = SubResource("StandardMaterial3D_tvt6b")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h5swy"]
+radius = 0.5517578
+height = 2.057129
+
+[node name="bgenemy" type="CharacterBody3D" unique_id=180855880 node_paths=PackedStringArray("patrol_destinations")]
+script = ExtResource("1_hn2r0")
+patrol_destinations = [null, null, null, null, null]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1547685886]
+mesh = SubResource("CapsuleMesh_h5swy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=389645168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028564453, 0)
+shape = SubResource("CapsuleShape3D_h5swy")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=287098246]

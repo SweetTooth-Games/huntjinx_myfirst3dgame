@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://djrg6yehjtl1w"
+path="res://.godot/imported/scp.dialogue-7a2a4f15ca0be10c485e4968dcef18d3.tres"
+
+[deps]
+
+source_file="res://dialogue/scp.dialogue"
+dest_files=["res://.godot/imported/scp.dialogue-7a2a4f15ca0be10c485e4968dcef18d3.tres"]
+
+[params]
+
+defaults=true
