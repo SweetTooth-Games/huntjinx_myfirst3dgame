@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://scene/proto_controller.tscn" id="1_5kiuu"]
 [ext_resource type="Script" uid="uid://beebifi3bmij1" path="res://scripts/game.gd" id="1_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://dqqrtf61euy1a" path="res://scene/elevator.tscn" id="2_dbls1"]
+[ext_resource type="AudioStream" uid="uid://fbofclhu2p66" path="res://music/Circus Theme Song.mp3" id="2_ll5lq"]
 [ext_resource type="PackedScene" uid="uid://42d5gxuap87w" path="res://menu/pause.tscn" id="2_qpk70"]
 [ext_resource type="Texture2D" uid="uid://crptybk8qb4uy" path="res://assests/Metal055C_1K-JPG/Metal055C_1K-JPG_Color.jpg" id="2_xwcet"]
 [ext_resource type="Material" path="res://assests/Metal055C_1K-JPG/Metal055C_1K-JPG.tres" id="3_p1ry8"]
@@ -66,6 +67,11 @@ albedo_color = Color(0.54509807, 0.35686275, 0.2, 1)
 [node name="game" type="Node3D" unique_id=1960459299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083981276, 0)
 script = ExtResource("1_p1ry8")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1888912630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.083981276, 0)
+stream = ExtResource("2_ll5lq")
+autoplay = true
 
 [node name="pause" parent="." unique_id=222396258 instance=ExtResource("2_qpk70")]
 visible = false

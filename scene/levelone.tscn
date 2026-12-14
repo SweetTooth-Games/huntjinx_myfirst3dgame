@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://ckc3c3p26ts15" path="res://scene/key.tscn" id="17_vwuxi"]
 [ext_resource type="PackedScene" uid="uid://2mkarhfi7uu7" path="res://scene/bgenemy.tscn" id="19_kbwn1"]
 [ext_resource type="Texture2D" uid="uid://di803dhchrq46" path="res://assests/backrooms-level-0/IMG_1669.PNG" id="20_kbwn1"]
+[ext_resource type="AudioStream" uid="uid://ceii4t45fukwj" path="res://music/simulation.wav" id="21_svcgr"]
 
 [sub_resource type="Sky" id="Sky_gh6c2"]
 
@@ -900,5 +901,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.86182, 5.5449214, -27.75
 transform = Transform3D(0.99983925, -0.0005760118, -0.017916953, 0.0008891728, 0.9998468, 0.017475605, 0.017904138, -0.017488807, 0.99968666, -99.72306, 7.1094356, -9.919132)
 size = Vector3(8.063843, 5.1156464, 0.001)
 material = SubResource("StandardMaterial3D_3u6km")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=959464763]
+stream = ExtResource("21_svcgr")
+autoplay = true
 
 [editable path="ProtoController"]
